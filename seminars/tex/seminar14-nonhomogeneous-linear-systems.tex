@@ -4,7 +4,15 @@
 \usepackage[russian]{babel}
 \usepackage[margin=2cm]{geometry}
 \usepackage{amsmath,amssymb}
-\setmainfont{Liberation Serif}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{
+\IfFileExists{/Users/grindelf/Library/Fonts/LiberationSerif-Regular.ttf}{
+\setmainfont{LiberationSerif-Regular.ttf}[
+Path=/Users/grindelf/Library/Fonts/,
+BoldFont=LiberationSerif-Bold.ttf,
+ItalicFont=LiberationSerif-Italic.ttf,
+BoldItalicFont=LiberationSerif-BoldItalic.ttf]
+}{\setmainfont{FreeSerif.ttf}[BoldFont=FreeSerifBold.ttf,
+ItalicFont=FreeSerifItalic.ttf,BoldItalicFont=FreeSerifBoldItalic.ttf]}}
 \pagestyle{plain}
 \parindent=0pt
 \parskip=4pt
