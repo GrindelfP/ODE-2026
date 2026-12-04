@@ -12,6 +12,7 @@
 \usepackage[margin=2cm]{geometry}
 \usepackage{amsmath}
 \usepackage{tikz}
+\usepackage{fancyvrb}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -80,41 +81,166 @@ k_4=0{,}5,\quad k_5=0{,}6.
 Начальные температуры $x(0)=y(0)=z(0)=-10\,{}^\circ\mathrm{C}$.
 
 \newpage
-\section*{Ответы для самопроверки}
+\section*{Решение}
+\subsection*{Задание 1}
+Данная система является линейной неоднородной системой дифференциальных
+уравнений с постоянными коэффициентами. Найдём общее решение
+соответствующей однородной системы, а затем применим метод вариации
+постоянных (метод Лагранжа).
 
-\textbf{1.}\quad
+Запишем систему в матричном виде:
+\[
+\begin{pmatrix}\dot{x}\\\dot{y}\end{pmatrix}
+=\begin{pmatrix}3&2\\1&2\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
++\begin{pmatrix}4e^{5t}\\-4t+1\end{pmatrix}.
+\]
+Для соответствующей однородной системы будем искать решение в виде
+\[
+\begin{pmatrix}x\\y\end{pmatrix}
+=\begin{pmatrix}\alpha_1\\\alpha_2\end{pmatrix}e^{\lambda t}.
+\]
+Получаем характеристическое уравнение:
+\[
+\begin{vmatrix}3-\lambda&2\\1&2-\lambda\end{vmatrix}=0,
+\qquad (3-\lambda)(2-\lambda)-2=0,
+\]
+\[
+\lambda^2-5\lambda+4=0,\qquad \lambda_1=4,\quad\lambda_2=1.
+\]
+Найдём собственные векторы. При $\lambda_1=4$:
+\[
+\begin{cases}-\alpha_1+2\alpha_2=0,\\\alpha_1-2\alpha_2=0,\end{cases}
+\qquad \alpha=\begin{pmatrix}2\\1\end{pmatrix}.
+\]
+При $\lambda_2=1$:
+\[
+\begin{cases}2\beta_1+2\beta_2=0,\\\beta_1+\beta_2=0,\end{cases}
+\qquad \beta=\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+Таким образом, общее решение однородной системы:
+\[
+\begin{pmatrix}x\\y\end{pmatrix}
+=C_1\begin{pmatrix}2\\1\end{pmatrix}e^{4t}
++C_2\begin{pmatrix}1\\-1\end{pmatrix}e^t,
+\qquad
+\begin{cases}x=2C_1e^{4t}+C_2e^t,\\y=C_1e^{4t}-C_2e^t.\end{cases}
+\]
+\textbf{Метод вариации постоянных.}
+Заменим постоянные $C_1$, $C_2$ функциями $C_1(t)$, $C_2(t)$:
+\[
+\begin{cases}x=2C_1(t)e^{4t}+C_2(t)e^t,\\
+y=C_1(t)e^{4t}-C_2(t)e^t.\end{cases}
+\]
+Найдём производные:
 \[
 \begin{cases}
-x(t)=-2(t+1)+e^t+2e^{4t}+3e^{5t},\\
-y(t)=3t-e^t+e^{4t}+e^{5t}+2.
+\dot{x}=2C_1'(t)e^{4t}+8C_1(t)e^{4t}+C_2'(t)e^t+C_2(t)e^t,\\
+\dot{y}=C_1'(t)e^{4t}+4C_1(t)e^{4t}-C_2'(t)e^t-C_2(t)e^t.
 \end{cases}
 \]
-Подстановка в исходную систему даёт тождества;
-$x(0)=4$, $y(0)=3$.
 
-\textbf{2.}\quad Система уравнений теплообмена:
+\newpage
+Подставим эти выражения в исходную систему:
+\[
+\begin{aligned}
+2C_1'e^{4t}+8C_1e^{4t}+C_2'e^t+C_2e^t
+&=3(2C_1e^{4t}+C_2e^t)+2(C_1e^{4t}-C_2e^t)+4e^{5t},\\
+C_1'e^{4t}+4C_1e^{4t}-C_2'e^t-C_2e^t
+&=(2C_1e^{4t}+C_2e^t)+2(C_1e^{4t}-C_2e^t)-4t+1.
+\end{aligned}
+\]
+Здесь для краткости $C_1=C_1(t)$, $C_2=C_2(t)$.
+После сокращения слагаемых, содержащих $C_1$ и $C_2$, получаем:
+\[
+\begin{cases}2C_1'e^{4t}+C_2'e^t=4e^{5t},\\
+C_1'e^{4t}-C_2'e^t=-4t+1.\end{cases}
+\]
+Решим систему относительно производных:
 \[
 \begin{cases}
-\dot{x}=k_1(T_s-x)+k_2(y-x)+P,\\
-\dot{y}=k_2(x-y)+k_3(T_s-y)+k_4(z-y),\\
-\dot{z}=k_4(y-z)+k_5(T_s-z),
+C_1'=\dfrac13\bigl(4e^t+(-4t+1)e^{-4t}\bigr),\\[4pt]
+C_2'=\dfrac13\bigl(4e^{4t}+(8t-2)e^{-t}\bigr).
 \end{cases}
-\qquad x(0)=y(0)=z(0)=T_s.
 \]
-При длительной работе печи температуры стремятся к стационарным
-значениям. Приравнивая производные к нулю, получаем:
+Интегрируя оба уравнения, находим:
+\[
+C_1(t)=\frac13\bigl(4e^t+te^{-4t}\bigr)+A,
+\qquad C_2(t)=\frac13\bigl(e^{4t}-(8t+6)e^{-t}\bigr)+B.
+\]
+Подставим найденные функции в выражения для $x$ и $y$:
 \[
 \begin{cases}
-0{,}7x_*-0{,}5y_*=43,\\
--0{,}5x_*+1{,}3y_*-0{,}5z_*=-3,\\
--0{,}5y_*+1{,}1z_*=-6.
+x=2e^{4t}\left[\dfrac{4e^t+te^{-4t}}3+A\right]
++e^t\left[\dfrac{e^{4t}-(8t+6)e^{-t}}3+B\right],\\[6pt]
+y=e^{4t}\left[\dfrac{4e^t+te^{-4t}}3+A\right]
+-e^t\left[\dfrac{e^{4t}-(8t+6)e^{-t}}3+B\right].
 \end{cases}
 \]
-Температуры помещений:
+После упрощения:
 \[
-x_*\approx86{,}37\,{}^\circ\mathrm{C},\qquad
-y_*\approx34{,}92\,{}^\circ\mathrm{C},\qquad
-z_*\approx10{,}42\,{}^\circ\mathrm{C}.
+\begin{cases}x=2Ae^{4t}+Be^t+3e^{5t}-2t-2,\\
+y=Ae^{4t}-Be^t+e^{5t}+3t+2.\end{cases}
 \]
+\textbf{Использование начальных условий.}
+Подставим $x(0)=4$, $y(0)=3$:
+\[
+\begin{cases}2A+B+3-2=4,\\A-B+1+2=3,\end{cases}
+\quad\Longleftrightarrow\quad
+\begin{cases}2A+B=3,\\A-B=0.\end{cases}
+\]
+Отсюда $A=B=1$. \textbf{Ответ:}
+\[
+\boxed{\begin{aligned}
+x(t)&=-2(t+1)+e^t+2e^{4t}+3e^{5t},\\
+y(t)&=3t-e^t+e^{4t}+e^{5t}+2.
+\end{aligned}}
+\]
+
+\newpage
+\subsection*{Задание 2}
+\textbf{Ответ:} парная $86{,}37\,{}^\circ\mathrm{C}$,
+душевая $34{,}92\,{}^\circ\mathrm{C}$,
+тамбур $10{,}42\,{}^\circ\mathrm{C}$.
+
+\begin{Verbatim}[fontsize=\small,numbers=left,numbersep=6pt]
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp
+
+k1, k2, k3, k4, k5 = 0.2, 0.5, 0.3, 0.5, 0.6
+Ts, P = -10.0, 45.0
+
+T_end = 124.0
+
+u0 = [Ts, Ts, Ts]
+
+def rhs(t, u):
+    x, y, z = u
+    dx = k1 * (Ts - x) + k2 * (y - x) + P
+    dy = k2 * (x - y) + k3 * (Ts - y) + k4 * (z - y)
+    dz = k4 * (y - z) + k5 * (Ts - z)
+    return [dx, dy, dz]
+
+sol = solve_ivp(rhs, (0.0, T_end), u0, method="DOP853",
+                rtol=1e-9, atol=1e-9)
+
+x, y, z = sol.y[0], sol.y[1], sol.y[2]
+
+print(f"парная {x[-1]:.2f}\nдушевая {y[-1]:.2f}\nтамбур {z[-1]:.2f}")
+
+fig, ax = plt.subplots()
+
+ax.plot(sol.t, x, label="парная $x$")
+ax.plot(sol.t, y, label="душевая $y$")
+ax.plot(sol.t, z, label="тамбур $z$")
+
+ax.set_xlabel("t, ч")
+ax.set_ylabel("температура, °C")
+ax.set_title("Решение задачи Коши")
+ax.grid(alpha=0.3)
+ax.legend()
+plt.show()
+\end{Verbatim}
 
 \end{document}
