@@ -118,87 +118,103 @@ k_4=0{,}5,\quad k_5=0{,}6.
 \begin{cases}2\beta_1+2\beta_2=0,\\\beta_1+\beta_2=0,\end{cases}
 \qquad \beta=\begin{pmatrix}1\\-1\end{pmatrix}.
 \]
-Таким образом, общее решение однородной системы:
+Обозначим $X=\begin{pmatrix}x\\y\end{pmatrix}$. Независимые решения:
 \[
-\begin{pmatrix}x\\y\end{pmatrix}
-=C_1\begin{pmatrix}2\\1\end{pmatrix}e^{4t}
-+C_2\begin{pmatrix}1\\-1\end{pmatrix}e^t,
-\qquad
-\begin{cases}x=2C_1e^{4t}+C_2e^t,\\y=C_1e^{4t}-C_2e^t.\end{cases}
+X_1=e^{4t}\begin{pmatrix}2\\1\end{pmatrix},\qquad
+X_2=e^t\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+Общее решение однородной системы:
+\[
+X_h=C_1X_1+C_2X_2
+=C_1e^{4t}\begin{pmatrix}2\\1\end{pmatrix}
++C_2e^t\begin{pmatrix}1\\-1\end{pmatrix}.
 \]
 \textbf{Метод вариации постоянных.}
-Заменим постоянные $C_1$, $C_2$ функциями $C_1(t)$, $C_2(t)$:
+Ищем одно частное решение в виде
 \[
-\begin{cases}x=2C_1(t)e^{4t}+C_2(t)e^t,\\
-y=C_1(t)e^{4t}-C_2(t)e^t.\end{cases}
+X_p=C_1(t)X_1+C_2(t)X_2.
 \]
-Найдём производные:
-\[
-\begin{cases}
-\dot{x}=2C_1'(t)e^{4t}+8C_1(t)e^{4t}+C_2'(t)e^t+C_2(t)e^t,\\
-\dot{y}=C_1'(t)e^{4t}+4C_1(t)e^{4t}-C_2'(t)e^t-C_2(t)e^t.
-\end{cases}
-\]
+Здесь $C_1(t)$ и $C_2(t)$ --- вспомогательные функции.
 
 \newpage
-Подставим эти выражения в исходную систему:
+Дифференцируем и учитываем, что $\dot X_1=AX_1$, $\dot X_2=AX_2$:
 \[
-\begin{aligned}
-2C_1'e^{4t}+8C_1e^{4t}+C_2'e^t+C_2e^t
-&=3(2C_1e^{4t}+C_2e^t)+2(C_1e^{4t}-C_2e^t)+4e^{5t},\\
-C_1'e^{4t}+4C_1e^{4t}-C_2'e^t-C_2e^t
-&=(2C_1e^{4t}+C_2e^t)+2(C_1e^{4t}-C_2e^t)-4t+1.
-\end{aligned}
+\dot X_p=C_1'(t)X_1+C_2'(t)X_2+AX_p.
 \]
-Здесь для краткости $C_1=C_1(t)$, $C_2=C_2(t)$.
-После сокращения слагаемых, содержащих $C_1$ и $C_2$, получаем:
+Подстановка в $\dot X_p=AX_p+F(t)$ после сокращения $AX_p$ даёт
 \[
-\begin{cases}2C_1'e^{4t}+C_2'e^t=4e^{5t},\\
-C_1'e^{4t}-C_2'e^t=-4t+1.\end{cases}
+C_1'(t)e^{4t}\begin{pmatrix}2\\1\end{pmatrix}
++C_2'(t)e^t\begin{pmatrix}1\\-1\end{pmatrix}
+=\begin{pmatrix}4e^{5t}\\-4t+1\end{pmatrix}.
 \]
-Решим систему относительно производных:
+Приравняем компоненты и найдём производные вспомогательных функций:
 \[
 \begin{cases}
-C_1'=\dfrac13\bigl(4e^t+(-4t+1)e^{-4t}\bigr),\\[4pt]
-C_2'=\dfrac13\bigl(4e^{4t}+(8t-2)e^{-t}\bigr).
+2e^{4t}C_1'(t)+e^tC_2'(t)=4e^{5t},\\
+e^{4t}C_1'(t)-e^tC_2'(t)=-4t+1.
 \end{cases}
 \]
-Интегрируя оба уравнения, находим:
+Складывая уравнения, получаем $3e^{4t}C_1'(t)=4e^{5t}-4t+1$.
+Затем находим $C_2'(t)$ из второго уравнения:
 \[
-C_1(t)=\frac13\bigl(4e^t+te^{-4t}\bigr)+A,
-\qquad C_2(t)=\frac13\bigl(e^{4t}-(8t+6)e^{-t}\bigr)+B.
+C_1'(t)=\frac13\bigl(4e^t+(-4t+1)e^{-4t}\bigr),\qquad
+C_2'(t)=\frac13\bigl(4e^{4t}+(8t-2)e^{-t}\bigr).
 \]
-Подставим найденные функции в выражения для $x$ и $y$:
+Выбираем по одной первообразной \textbf{без произвольных постоянных}:
 \[
-\begin{cases}
-x=2e^{4t}\left[\dfrac{4e^t+te^{-4t}}3+A\right]
-+e^t\left[\dfrac{e^{4t}-(8t+6)e^{-t}}3+B\right],\\[6pt]
-y=e^{4t}\left[\dfrac{4e^t+te^{-4t}}3+A\right]
--e^t\left[\dfrac{e^{4t}-(8t+6)e^{-t}}3+B\right].
-\end{cases}
+C_1(t)=\frac{4e^t+te^{-4t}}3,\qquad
+C_2(t)=\frac{e^{4t}-(8t+6)e^{-t}}3.
 \]
-После упрощения:
+Подставляя в $X_p$ и перемножая экспоненты, получаем одно частное решение:
 \[
-\begin{cases}x=2Ae^{4t}+Be^t+3e^{5t}-2t-2,\\
-y=Ae^{4t}-Be^t+e^{5t}+3t+2.\end{cases}
+X_p(t)=\frac{4e^{5t}+t}3\begin{pmatrix}2\\1\end{pmatrix}
++\frac{e^{5t}-8t-6}3\begin{pmatrix}1\\-1\end{pmatrix}.
 \]
-\textbf{Использование начальных условий.}
-Подставим $x(0)=4$, $y(0)=3$:
+\textbf{Полное решение и начальные условия.}
+Складываем $X_h$ и $X_p$; здесь $C_1,C_2$ --- произвольные числа:
 \[
-\begin{cases}2A+B+3-2=4,\\A-B+1+2=3,\end{cases}
-\quad\Longleftrightarrow\quad
-\begin{cases}2A+B=3,\\A-B=0.\end{cases}
+X(t)=\left(C_1e^{4t}+\frac{4e^{5t}+t}3\right)\begin{pmatrix}2\\1\end{pmatrix}
++\left(C_2e^t+\frac{e^{5t}-8t-6}3\right)\begin{pmatrix}1\\-1\end{pmatrix}.
 \]
-Отсюда $A=B=1$. \textbf{Ответ:}
+Подставляем $X(0)=\begin{pmatrix}4\\3\end{pmatrix}$:
 \[
-\boxed{\begin{aligned}
-x(t)&=-2(t+1)+e^t+2e^{4t}+3e^{5t},\\
-y(t)&=3t-e^t+e^{4t}+e^{5t}+2.
-\end{aligned}}
+C_1\begin{pmatrix}2\\1\end{pmatrix}+C_2\begin{pmatrix}1\\-1\end{pmatrix}
++\frac43\begin{pmatrix}2\\1\end{pmatrix}
+-\frac53\begin{pmatrix}1\\-1\end{pmatrix}
+=\begin{pmatrix}4\\3\end{pmatrix}.
+\]
+Следовательно,
+\[
+C_1\begin{pmatrix}2\\1\end{pmatrix}+C_2\begin{pmatrix}1\\-1\end{pmatrix}
+=\begin{pmatrix}3\\0\end{pmatrix},\qquad C_1=C_2=1.
+\]
+\textbf{Ответ:}
+\[
+\boxed{X(t)=\left(e^{4t}+\frac{4e^{5t}+t}3\right)\begin{pmatrix}2\\1\end{pmatrix}
++\left(e^t+\frac{e^{5t}-8t-6}3\right)\begin{pmatrix}1\\-1\end{pmatrix}.}
 \]
 
 \newpage
 \subsection*{Задание 2}
+Изменение температуры каждой комнаты определяется тем, откуда в неё
+поступает тепло и куда оно уходит. Вклад каждого процесса в скорость
+изменения температуры складывается с остальными.
+
+Рассмотрим парную с температурой $x(t)$. Печь нагревает её с постоянной
+интенсивностью $P$, поэтому даёт слагаемое $+P$.
+Теплообмен с улицей даёт слагаемое $k_1(T_s-x)$: разность температуры
+улицы и парной умножается на коэффициент теплообмена.
+Если $x>T_s$, это слагаемое отрицательно и парная остывает;
+если $x<T_s$, оно положительно и парная нагревается.
+Теплообмен с соседней душевой устроен так же и даёт $k_2(y-x)$:
+при $y<x$ тепло уходит из парной, а при $y>x$ поступает в неё.
+Суммируя три вклада, получаем
+\[
+\dot x=\underbrace{P}_{\text{печь}}
++\underbrace{k_1(T_s-x)}_{\text{улица}}
++\underbrace{k_2(y-x)}_{\text{душевая}}.
+\]
+Уравнения для душевой и тамбура составляются по аналогии.
 Система уравнений теплообмена:
 \[
 \begin{cases}
@@ -212,6 +228,9 @@ y(t)&=3t-e^t+e^{4t}+e^{5t}+2.
 \textbf{Ответ:} парная $86{,}37\,{}^\circ\mathrm{C}$,
 душевая $34{,}92\,{}^\circ\mathrm{C}$,
 тамбур $10{,}42\,{}^\circ\mathrm{C}$.
+
+\newpage
+\textbf{Код численного решения задачи 2}
 
 \begin{Verbatim}[fontsize=\small,numbers=left,numbersep=6pt]
 import numpy as np
